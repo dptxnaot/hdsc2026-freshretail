@@ -1,0 +1,24 @@
+relationship r1_FactDaily_DimSeries
+	fromColumn: FactDaily.series_id
+	toColumn: DimSeries.series_id
+
+relationship r2_FactDaily_DimDate
+	fromColumn: FactDaily.date
+	toColumn: DimDate.date
+
+relationship r3_FactForecast_DimSeries
+	fromColumn: FactForecast.series_id
+	toColumn: DimSeries.series_id
+
+relationship r4_FactForecast_DimDate
+	fromColumn: FactForecast.date
+	toColumn: DimDate.date
+
+relationship r5_DimSeries_DimStore
+	fromColumn: DimSeries.store_id
+	toColumn: DimStore.store_id
+
+relationship r6_DimSeries_DimProduct
+	fromColumn: DimSeries.product_id
+	toColumn: DimProduct.product_id
+

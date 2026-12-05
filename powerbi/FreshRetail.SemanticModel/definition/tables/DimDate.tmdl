@@ -1,0 +1,37 @@
+table DimDate
+
+	column date
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		summarizeBy: none
+		sourceColumn: date
+
+	column split
+		dataType: string
+		summarizeBy: none
+		sourceColumn: split
+
+	column dow
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: dow
+
+	column is_weekend
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column is_holiday
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_holiday
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(Server, Database),
+					Data = Source{[Schema="bi",Item="DimDate"]}[Data]
+				in
+					Data
+

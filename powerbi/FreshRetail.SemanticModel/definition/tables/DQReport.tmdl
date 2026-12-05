@@ -1,0 +1,32 @@
+table DQReport
+
+	column stt
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: stt
+
+	column kiem_tra
+		dataType: string
+		summarizeBy: none
+		sourceColumn: kiem_tra
+
+	column ket_qua
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: none
+		sourceColumn: ket_qua
+
+	column xu_ly
+		dataType: string
+		summarizeBy: none
+		sourceColumn: xu_ly
+
+	partition DQReport = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(Server, Database),
+					Data = Source{[Schema="bi",Item="vw_DQReport"]}[Data]
+				in
+					Data
+

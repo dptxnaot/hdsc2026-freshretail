@@ -1,0 +1,107 @@
+table FactDaily
+
+	measure 'Doanh số quan sát' = CALCULATE(SUM(FactDaily[sale_obs]), FactDaily[split] = "train")
+		formatString: #,0
+
+	measure 'Nhu cầu khôi phục' = CALCULATE(SUM(FactDaily[demand_rec]), FactDaily[split] = "train")
+		formatString: #,0
+
+	measure 'Nhu cầu bị mất' = CALCULATE(SUM(FactDaily[lost]), FactDaily[split] = "train")
+		formatString: #,0
+
+	measure 'Tỷ lệ nhu cầu bị mất' = DIVIDE([Nhu cầu bị mất], [Nhu cầu khôi phục])
+		formatString: 0.0%
+
+	measure 'Tỷ lệ ngày hết hàng' = DIVIDE(CALCULATE(COUNTROWS(FactDaily), FactDaily[split] = "train", FactDaily[so_hours] > 0), CALCULATE(COUNTROWS(FactDaily), FactDaily[split] = "train"))
+		formatString: 0.0%
+
+	measure 'Số chuỗi' = DISTINCTCOUNT(FactDaily[series_id])
+		formatString: #,0
+
+	measure 'Tỷ lệ ngày ngoại lai' = DIVIDE(CALCULATE(COUNTROWS(FactDaily), FactDaily[split] = "train", FactDaily[is_outlier] = 1), CALCULATE(COUNTROWS(FactDaily), FactDaily[split] = "train", FactDaily[so_hours] = 0))
+		formatString: 0.0%
+
+	column series_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: series_id
+
+	column date
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		summarizeBy: none
+		sourceColumn: date
+
+	column split
+		dataType: string
+		summarizeBy: none
+		sourceColumn: split
+
+	column sale_obs
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: sum
+		sourceColumn: sale_obs
+
+	column demand_rec
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: sum
+		sourceColumn: demand_rec
+
+	column lost
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: sum
+		sourceColumn: lost
+
+	column so_hours
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: so_hours
+
+	column first_so_hour
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: first_so_hour
+
+	column discount_depth
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: discount_depth
+
+	column activity_flag
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: activity_flag
+
+	column rain_level
+		dataType: string
+		summarizeBy: none
+		sourceColumn: rain_level
+
+	column so_level
+		dataType: string
+		summarizeBy: none
+		sourceColumn: so_level
+
+	column is_outlier
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_outlier
+
+	column outlier_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: outlier_type
+
+	partition FactDaily = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(Server, Database),
+					Data = Source{[Schema="bi",Item="FactDaily"]}[Data]
+				in
+					Data
+

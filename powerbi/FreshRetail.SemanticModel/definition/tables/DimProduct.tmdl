@@ -1,0 +1,36 @@
+table DimProduct
+
+	column product_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column management_group_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: management_group_id
+
+	column first_category_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: first_category_id
+
+	column second_category_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: second_category_id
+
+	column third_category_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: third_category_id
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(Server, Database),
+					Data = Source{[Schema="bi",Item="DimProduct"]}[Data]
+				in
+					Data
+

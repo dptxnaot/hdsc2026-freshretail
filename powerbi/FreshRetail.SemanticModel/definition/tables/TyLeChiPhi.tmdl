@@ -1,0 +1,24 @@
+table TyLeChiPhi
+
+	measure 'Cu đã chọn' = SELECTEDVALUE(TyLeChiPhi[Cu], 4)
+		formatString: 0
+
+	measure 'Tỷ lệ đang chọn' = SELECTEDVALUE(TyLeChiPhi[Co:Cu], "1:4")
+
+	column 'Co:Cu'
+		dataType: string
+		isNameInferred
+		summarizeBy: none
+		sourceColumn: [Co:Cu]
+		sortByColumn: Cu
+
+	column Cu
+		dataType: int64
+		isNameInferred
+		summarizeBy: none
+		sourceColumn: [Cu]
+
+	partition TyLeChiPhi = calculated
+		mode: import
+		source = DATATABLE("Co:Cu", STRING, "Cu", INTEGER, {{"1:1", 1}, {"1:2", 2}, {"1:4", 4}})
+

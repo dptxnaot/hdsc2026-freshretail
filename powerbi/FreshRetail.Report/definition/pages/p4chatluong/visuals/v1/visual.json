@@ -1,0 +1,152 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v1",
+  "position": {
+    "x": 20,
+    "y": 186,
+    "z": 6000,
+    "width": 820,
+    "height": 520,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DQReport"
+                    }
+                  },
+                  "Property": "stt"
+                }
+              },
+              "queryRef": "DQReport.stt",
+              "nativeQueryRef": "stt",
+              "displayName": "STT"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DQReport"
+                    }
+                  },
+                  "Property": "kiem_tra"
+                }
+              },
+              "queryRef": "DQReport.kiem_tra",
+              "nativeQueryRef": "kiem_tra",
+              "displayName": "Kiểm tra"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DQReport"
+                    }
+                  },
+                  "Property": "ket_qua"
+                }
+              },
+              "queryRef": "DQReport.ket_qua",
+              "nativeQueryRef": "ket_qua",
+              "displayName": "Kết quả"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DQReport"
+                    }
+                  },
+                  "Property": "xu_ly"
+                }
+              },
+              "queryRef": "DQReport.xu_ly",
+              "nativeQueryRef": "xu_ly",
+              "displayName": "Xử lý"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DQReport"
+                  }
+                },
+                "Property": "stt"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Kết quả kiểm tra chất lượng dữ liệu (lớp Silver)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

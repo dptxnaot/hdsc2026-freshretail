@@ -1,0 +1,152 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v3",
+  "position": {
+    "x": 20,
+    "y": 444,
+    "z": 8000,
+    "width": 620,
+    "height": 262,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimStore"
+                    }
+                  },
+                  "Property": "store_id"
+                }
+              },
+              "queryRef": "DimStore.store_id",
+              "nativeQueryRef": "store_id",
+              "displayName": "Cửa hàng"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimStore"
+                    }
+                  },
+                  "Property": "city_id"
+                }
+              },
+              "queryRef": "DimStore.city_id",
+              "nativeQueryRef": "city_id",
+              "displayName": "Thành phố"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDaily"
+                    }
+                  },
+                  "Property": "Tỷ lệ ngày hết hàng"
+                }
+              },
+              "queryRef": "FactDaily.Tỷ lệ ngày hết hàng",
+              "nativeQueryRef": "Tỷ lệ ngày hết hàng",
+              "displayName": "Ngày hết hàng"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDaily"
+                    }
+                  },
+                  "Property": "Tỷ lệ nhu cầu bị mất"
+                }
+              },
+              "queryRef": "FactDaily.Tỷ lệ nhu cầu bị mất",
+              "nativeQueryRef": "Tỷ lệ nhu cầu bị mất",
+              "displayName": "Nhu cầu mất (%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDaily"
+                    }
+                  },
+                  "Property": "Nhu cầu bị mất"
+                }
+              },
+              "queryRef": "FactDaily.Nhu cầu bị mất",
+              "nativeQueryRef": "Nhu cầu bị mất",
+              "displayName": "Nhu cầu mất (đv)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactDaily"
+                  }
+                },
+                "Property": "Tỷ lệ nhu cầu bị mất"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cửa hàng mất nhiều nhu cầu nhất'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

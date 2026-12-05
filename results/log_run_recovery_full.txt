@@ -1,0 +1,10 @@
+Đã đọc 4,500,000 dòng, 50,000 chuỗi (29s)
+
+E1 – 888,756 ngày kiểm tra (giờ hết hàng đầu tiên trung vị 16h)
+  Cả ngày  | raw_censored : WAPE 37.8%  WPE -37.8%
+  Cả ngày  | profile      : WAPE 24.5%  WPE +0.9%
+  Cả ngày  | hybrid       : WAPE 20.3%  WPE -2.7%
+Toàn bộ train | profile : nhu cầu bị mất 22.5%  rho_DS +0.32
+Toàn bộ train | hybrid  : nhu cầu bị mất 16.3%  rho_DS +0.21
+rho_DS doanh số thô: -0.29
+Đã lưu e1_recovery_full.json, recovered_train_full.parquet (188s)

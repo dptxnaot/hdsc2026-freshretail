@@ -1,0 +1,5 @@
+[tool.pyrefly]
+search-path = ["src", "pipeline", "scripts", "app"]
+
+[tool.pyright]
+extraPaths = ["src", "pipeline", "scripts", "app"]

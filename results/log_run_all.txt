@@ -1,0 +1,182 @@
+
+=== Bước 2: Nạp dữ liệu vào kho DuckDB  (pipeline/p1_nap_kho.py)
+  train: nguồn 4,500,000 dòng → kho 4,500,000 dòng [OK] (10s)
+  eval : nguồn 350,000 dòng → kho 350,000 dòng [OK] (2s)
+
+Tóm tắt lớp BRONZE:
+split  so_dong  so_chuoi  cua_hang  san_pham    tu_ngay   den_ngay
+train  4500000     50000       898       865 2024-03-28 2024-06-25
+ eval   350000     50000       898       865 2024-06-26 2024-07-02
+
+Cột và kiểu dữ liệu:
+        column_name column_type
+            city_id      BIGINT
+           store_id      BIGINT
+management_group_id      BIGINT
+  first_category_id      BIGINT
+ second_category_id      BIGINT
+  third_category_id      BIGINT
+         product_id      BIGINT
+                 dt     VARCHAR
+        sale_amount      DOUBLE
+         hours_sale    DOUBLE[]
+ stock_hour6_22_cnt     INTEGER
+ hours_stock_status    BIGINT[]
+           discount      DOUBLE
+       holiday_flag     INTEGER
+      activity_flag     INTEGER
+             precpt      DOUBLE
+    avg_temperature      DOUBLE
+       avg_humidity      DOUBLE
+     avg_wind_level      DOUBLE
+              split     VARCHAR
+            _source     VARCHAR
+         _loaded_at   TIMESTAMP
+
+Kho: warehouse\freshretail.duckdb (833 MB) · run_id 20261204-222214-bb12b5 · 14s
+✓ Bước 2 xong sau 15 giây
+
+=== Bước 3: Tiền xử lý 5 nhóm trong kho  (pipeline/p2_tien_xu_ly.py)
+[    2s] ① Kiểm tra chất lượng xong
+ stt                                                      kiem_tra   ket_qua
+   1             Dòng trùng khóa (cửa hàng, sản phẩm, ngày, split)       0.0
+   2                                       Ô rỗng (NULL) ở mọi cột       0.0
+   3                                  Mảng giờ không đủ 24 phần tử       0.0
+   4                       Tổng 24 giờ ≠ sale_amount (lệch > 0,01)       0.0
+   5              stock_hour6_22_cnt ≠ số giờ hết hàng ở giờ 6..21       0.0
+   6                                 (Đối chứng) nếu đếm cả giờ 22 2020515.0
+   7                                                   Doanh số âm       0.0
+   8                                  Cờ / trạng thái ngoài {0, 1}       0.0
+   9                                     discount = 0 (giá bằng 0)   17339.0
+  10                            discount > 1 (giá cao hơn giá gốc)      34.0
+  11                                Cửa hàng thuộc hơn 1 thành phố       0.0
+  12                              Sản phẩm thuộc hơn 1 ngành cấp 3       0.0
+  13 Ngành cấp 3 thuộc hơn 1 ngành cấp 2 / cấp 2 thuộc hơn 1 cấp 1       0.0
+  14                       Chuỗi thiếu ngày (train ≠ 90, eval ≠ 7)       0.0
+  15      Doanh số rơi vào giờ đánh dấu hết hàng (‰ tổng doanh số)      24.8
+  16                     holiday_flag = 1 vào thứ 7 / chủ nhật (%)     100.0
+[    2s] ② Bảng Dim xong
+[   10s] ②③④ Bảng fact_daily và hourly xong
+[   10s] ③⑤ Thuộc tính chuỗi (nhóm bán nhanh/chậm, Syntetos–Boylan) xong
+[   19s] ⑤ Ngoại lai Hampel xong
+
+Kết quả ngoại lai:
+                                               kiem_tra  ket_qua
+                Ngày đủ hàng được xét ngoại lai (train)  2507994
+                               Ngày bị gắn cờ ngoại lai   124957
+  trong đó chưa rõ lý do (không khuyến mãi/giảm giá/lễ)    51714
+                          Chuỗi có MAD = 0 ở mọi cửa sổ      200
+
+Số dòng các bảng lớp SILVER:
+  silver.dim_series       50,000
+  silver.dim_store           898
+  silver.dim_product         865
+  silver.dim_date             97
+  silver.series_attr      50,000
+  silver.fact_daily    4,850,000
+  silver.hourly        4,850,000
+  silver.outliers      4,500,000
+  silver.dq_report            20
+
+Phân loại Syntetos–Boylan (train):
+   sb_class     n  pct
+        deu 44227 88.5
+that_thuong  4209  8.4
+  gian_doan   930  1.9
+     cuc_bo   634  1.3
+[   19s] XONG Bước 3. fact_daily 4,850,000 dòng = bronze 4,850,000 dòng
+✓ Bước 3 xong sau 20 giây
+
+=== Bước 4: Khôi phục nhu cầu  (pipeline/p3_khoi_phuc.py)
+[   4s] Đọc 4,850,000 dòng từ kho
+[  12s] E1 xong (888,756 ngày giả lập)
+[  21s] Khôi phục xong
+
+Kết quả (đã ghi vào ml.metrics):
+  thi_nghiem  phuong_phap    pham_vi               chi_so  gia_tri
+E1_khoi_phuc raw_censored    ca_ngay                 WAPE   0.3778
+E1_khoi_phuc raw_censored    ca_ngay                  WPE  -0.3778
+E1_khoi_phuc      profile    ca_ngay                 WAPE   0.2454
+E1_khoi_phuc      profile    ca_ngay                  WPE   0.0095
+E1_khoi_phuc       hybrid    ca_ngay                 WAPE   0.2032
+E1_khoi_phuc       hybrid    ca_ngay                  WPE  -0.0269
+E1_khoi_phuc raw_censored gio_bi_che                 WAPE   1.0000
+E1_khoi_phuc      profile gio_bi_che                 WAPE   0.6496
+E1_khoi_phuc       hybrid gio_bi_che                 WAPE   0.5380
+E1_khoi_phuc      profile      train ty_le_nhu_cau_bi_mat   0.2253
+E1_khoi_phuc      profile      train               rho_DS   0.3174
+E1_khoi_phuc       hybrid      train ty_le_nhu_cau_bi_mat   0.1630
+E1_khoi_phuc       hybrid      train               rho_DS   0.2061
+E1_khoi_phuc          raw      train               rho_DS  -0.2904
+
+[  84s] XONG Bước 4 · run_id 20261204-222250-de315e · silver.demand 4,850,000 dòng
+✓ Bước 4 xong sau 86 giây
+
+=== Bước 5: Train và kiểm định  (pipeline/p4_train_kiem_dinh.py)
+[    4s] Đọc từ kho: train 4,500,000, eval 350,000 dòng, 50,000 chuỗi
+[    9s] LightGBM: 21 ngày gốc huấn luyện
+[   96s]   xong raw (1,050,000 dòng huấn luyện)
+[  124s]   xong profile (1,050,000 dòng huấn luyện)
+[  215s]   xong rec (1,050,000 dòng huấn luyện)
+[  309s]   xong l1 (1,050,000 dòng huấn luyện)
+
+E2 – Dự báo ngày mai (206,562 dòng eval đủ hàng):
+  last7_raw      WAPE 31.2%  WPE -1.5%
+  snaive_raw     WAPE 38.9%  WPE -0.8%
+  lgbm_raw       WAPE 29.6%  WPE -7.6%
+  lgbm_profile   WAPE 31.1%  WPE +9.6%
+  lgbm_rec       WAPE 28.3%  WPE +2.6%
+  lgbm_l1        WAPE 30.2%  WPE -7.7%
+  Độ phủ: {'lgbm_q0.500_raw': '48.5%', 'lgbm_q0.667_raw': '63.7%', 'lgbm_q0.800_raw': '76.3%', 'lgbm_q0.500_rec': '58.3%', 'lgbm_q0.667_rec': '72.6%', 'lgbm_q0.800_rec': '83.2%', 'lgbm_q0.500_l1': '48.9%', 'lgbm_q0.667_l1': '63.7%', 'lgbm_q0.800_l1': '76.2%'}
+  Bootstrap 95% chênh lệch WAPE: {'rec - raw': '[-1.33%, -1.08%]', 'rec - last7': '[-3.02%, -2.62%]', 'rec - l1': '[-1.94%, -1.66%]'}
+
+E6 – Newsvendor (ngày đủ hàng, chi phí so với nhập bằng trung bình 7 ngày):
+  Co:Cu 1:1  a:1.00/84%  b:0.93/82%  c:0.91/87%  d:0.94/82%  | CI c/a 0.90–0.92
+  Co:Cu 1:2  a:1.00/84%  b:0.87/88%  c:0.85/92%  d:0.88/88%  | CI c/a 0.84–0.86
+  Co:Cu 1:4  a:1.00/84%  b:0.70/93%  c:0.68/95%  d:0.72/93%  | CI c/a 0.67–0.69
+
+[  312s] XONG Bước 5 · run_id 20261204-222417-6874b0 · p4_ket_qua_full.json
+✓ Bước 5 xong sau 315 giây
+
+=== Bước 6: Đẩy sang SQL Server  (pipeline/p5_day_sqlserver.py)
+[   0s] Xuất dw.DimStore                 898 dòng (0 MB)
+[   0s] Xuất dw.DimProduct               865 dòng (0 MB)
+[   0s] Xuất dw.DimDate                   97 dòng (0 MB)
+[   0s] Xuất dw.DimSeries             50,000 dòng (3 MB)
+[   4s] Xuất dw.FactDaily          4,850,000 dòng (648 MB)
+[   5s] Xuất dw.FactHourProfile          768 dòng (0 MB)
+[   5s] Xuất ml.FactForecast         350,000 dòng (62 MB)
+[   5s] Xuất ml.ModelRun                   6 dòng (0 MB)
+[   5s] Xuất ml.Metrics                  177 dòng (0 MB)
+[   5s] Xuất ml.DQReport                  20 dòng (0 MB)
+[   6s] Đã tạo database FreshRetailDW và các bảng
+[  14s] Nạp dw.DimStore
+[  14s] Nạp dw.DimProduct
+[  14s] Nạp dw.DimDate
+[  15s] Nạp dw.DimSeries
+[  55s] Nạp dw.FactDaily
+[  55s] Nạp dw.FactHourProfile
+[  57s] Nạp ml.FactForecast
+[  57s] Nạp ml.ModelRun
+[  58s] Nạp ml.Metrics
+[  58s] Nạp ml.DQReport
+[  89s] Đã tạo khóa ngoại, columnstore index, view bi.*
+  Đối soát dw.DimStore          DuckDB        898 | SQL Server        898 | KHỚP
+  Đối soát dw.DimProduct        DuckDB        865 | SQL Server        865 | KHỚP
+  Đối soát dw.DimDate           DuckDB         97 | SQL Server         97 | KHỚP
+  Đối soát dw.DimSeries         DuckDB     50,000 | SQL Server     50,000 | KHỚP
+  Đối soát dw.FactDaily         DuckDB  4,850,000 | SQL Server  4,850,000 | KHỚP
+  Đối soát dw.FactHourProfile   DuckDB        768 | SQL Server        768 | KHỚP
+  Đối soát ml.FactForecast      DuckDB    350,000 | SQL Server    350,000 | KHỚP
+  Đối soát ml.ModelRun          DuckDB          6 | SQL Server          6 | KHỚP
+  Đối soát ml.Metrics           DuckDB        177 | SQL Server        177 | KHỚP
+  Đối soát ml.DQReport          DuckDB         20 | SQL Server         20 | KHỚP
+  Tổng nhu cầu khôi phục: DuckDB 5,840,675.126 | SQL Server 5,840,675.126
+[  92s] XONG Bước 6 – mọi bảng khớp
+✓ Bước 6 xong sau 93 giây
+
+=== Bước 7: Sinh dự án Power BI  (powerbi/tao_pbip.py)
+Đã tạo FreshRetail.pbip: 10 bảng, 26 measure, 6 quan hệ, 4 trang, 25 visual
+✓ Bước 7 xong sau 1 giây
+
+HOÀN TẤT sau 8.8 phút. Kết quả: warehouse/, results/, SQL Server FreshRetailDW, powerbi/

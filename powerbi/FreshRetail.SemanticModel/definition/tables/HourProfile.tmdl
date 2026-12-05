@@ -1,0 +1,45 @@
+table HourProfile
+
+	measure 'Tỷ lệ hết hàng theo giờ' = CALCULATE(DIVIDE(SUMX(HourProfile, HourProfile[ty_le_het_hang] * HourProfile[so_quan_sat]), SUM(HourProfile[so_quan_sat])), KEEPFILTERS(HourProfile[hour] >= 6 && HourProfile[hour] <= 21))
+		formatString: 0.0%
+
+	measure 'Doanh số TB theo giờ' = DIVIDE(SUMX(HourProfile, HourProfile[doanh_so_tb] * HourProfile[so_quan_sat]), SUM(HourProfile[so_quan_sat]))
+		formatString: 0.000
+
+	column first_category_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: first_category_id
+
+	column hour
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: hour
+
+	column doanh_so_tb
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: doanh_so_tb
+
+	column ty_le_het_hang
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: ty_le_het_hang
+
+	column so_quan_sat
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: so_quan_sat
+
+	partition HourProfile = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(Server, Database),
+					Data = Source{[Schema="bi",Item="HourProfile"]}[Data]
+				in
+					Data
+

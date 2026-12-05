@@ -1,0 +1,83 @@
+table Metrics
+
+	measure 'WAPE (kiểm định)' = IF(HASONEVALUE(Metrics[ten_phuong_phap]), CALCULATE(MAX(Metrics[gia_tri]), Metrics[thi_nghiem] = "E2_du_bao", Metrics[chi_so] = "WAPE"))
+		formatString: 0.0%
+
+	measure 'WPE (kiểm định)' = IF(HASONEVALUE(Metrics[ten_phuong_phap]), CALCULATE(MAX(Metrics[gia_tri]), Metrics[thi_nghiem] = "E2_du_bao", Metrics[chi_so] = "WPE"))
+		formatString: +0.0%;-0.0%
+
+	measure 'WAPE giờ bị che (E1)' = IF(HASONEVALUE(Metrics[ten_phuong_phap]), CALCULATE(MAX(Metrics[gia_tri]), Metrics[thi_nghiem] = "E1_khoi_phuc", Metrics[chi_so] = "WAPE", Metrics[pham_vi] = "gio_bi_che"))
+		formatString: 0.0%
+
+	measure 'WAPE cả ngày (E1)' = IF(HASONEVALUE(Metrics[ten_phuong_phap]), CALCULATE(MAX(Metrics[gia_tri]), Metrics[thi_nghiem] = "E1_khoi_phuc", Metrics[chi_so] = "WAPE", Metrics[pham_vi] = "ca_ngay"))
+		formatString: 0.0%
+
+	measure 'WPE cả ngày (E1)' = IF(HASONEVALUE(Metrics[ten_phuong_phap]), CALCULATE(MAX(Metrics[gia_tri]), Metrics[thi_nghiem] = "E1_khoi_phuc", Metrics[chi_so] = "WPE", Metrics[pham_vi] = "ca_ngay"))
+		formatString: +0.0%;-0.0%
+
+	measure 'Chi phí so với TB 7 ngày (kiểm định)' = ```
+			VAR pv = "Co:Cu=" & [Tỷ lệ đang chọn]
+			RETURN IF(HASONEVALUE(Metrics[ten_phuong_phap]), CALCULATE(MAX(Metrics[gia_tri]), Metrics[thi_nghiem] = "E6_newsvendor", Metrics[chi_so] = "chi_phi_so_voi_a", Metrics[pham_vi] = pv))
+			```
+		formatString: 0.00
+
+	measure 'Đáp ứng nhu cầu (kiểm định)' = ```
+			VAR pv = "Co:Cu=" & [Tỷ lệ đang chọn]
+			RETURN IF(HASONEVALUE(Metrics[ten_phuong_phap]), CALCULATE(MAX(Metrics[gia_tri]), Metrics[thi_nghiem] = "E6_newsvendor", Metrics[chi_so] = "ty_le_dap_ung", Metrics[pham_vi] = pv))
+			```
+		formatString: 0.0%
+
+	measure 'E1 WAPE giờ bị che – đề xuất' = CALCULATE([WAPE giờ bị che (E1)], Metrics[ten_phuong_phap] = "Khôi phục kết hợp (đề xuất)")
+		formatString: 0.0%
+
+	measure 'E1 WAPE cả ngày – đề xuất' = CALCULATE([WAPE cả ngày (E1)], Metrics[ten_phuong_phap] = "Khôi phục kết hợp (đề xuất)")
+		formatString: 0.0%
+
+	measure 'E1 WPE cả ngày – đề xuất' = CALCULATE([WPE cả ngày (E1)], Metrics[ten_phuong_phap] = "Khôi phục kết hợp (đề xuất)")
+		formatString: +0.0%;-0.0%
+
+	column run_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column thi_nghiem
+		dataType: string
+		summarizeBy: none
+		sourceColumn: thi_nghiem
+
+	column phuong_phap
+		dataType: string
+		summarizeBy: none
+		sourceColumn: phuong_phap
+
+	column pham_vi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: pham_vi
+
+	column chi_so
+		dataType: string
+		summarizeBy: none
+		sourceColumn: chi_so
+
+	column gia_tri
+		dataType: double
+		formatString: 0.0000
+		summarizeBy: none
+		sourceColumn: gia_tri
+
+	column ten_phuong_phap
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ten_phuong_phap
+
+	partition Metrics = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(Server, Database),
+					Data = Source{[Schema="bi",Item="Metrics"]}[Data]
+				in
+					Data
+

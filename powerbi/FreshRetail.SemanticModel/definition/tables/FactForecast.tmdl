@@ -1,0 +1,155 @@
+table FactForecast
+
+	measure 'Nhu cầu thực tế (eval đủ hàng)' = CALCULATE(SUM(FactForecast[sale_obs]), FactForecast[so_hours] = 0)
+		formatString: #,0
+
+	measure 'Doanh số thực tế' = SUM(FactForecast[sale_obs])
+		formatString: #,0.0
+
+	measure 'Dự báo khôi phục (ngày đủ hàng)' = CALCULATE(SUM(FactForecast[lgbm_rec]), FactForecast[so_hours] = 0)
+		formatString: #,0
+
+	measure 'Dự báo thô (ngày đủ hàng)' = CALCULATE(SUM(FactForecast[lgbm_raw]), FactForecast[so_hours] = 0)
+		formatString: #,0
+
+	measure 'TB 7 ngày (ngày đủ hàng)' = CALCULATE(SUM(FactForecast[last7_raw]), FactForecast[so_hours] = 0)
+		formatString: #,0
+
+	measure 'Nhập đề xuất (ngày đủ hàng)' = CALCULATE([Lượng nhập đề xuất], FactForecast[so_hours] = 0)
+		formatString: #,0
+
+	measure 'Tình trạng' = IF(COUNTROWS(FactForecast) = 1, IF(MAX(FactForecast[so_hours]) > 0, "Hết hàng – bán bị che", "Đủ hàng"))
+
+	measure 'Dự báo LightGBM khôi phục' = SUM(FactForecast[lgbm_rec])
+		formatString: #,0
+
+	measure 'Dự báo LightGBM thô' = SUM(FactForecast[lgbm_raw])
+		formatString: #,0
+
+	measure 'Nhập theo TB 7 ngày' = SUM(FactForecast[last7_raw])
+		formatString: #,0
+
+	measure 'WAPE TB 7 ngày' = DIVIDE(SUMX(FILTER(FactForecast, FactForecast[so_hours] = 0), ABS(FactForecast[last7_raw] - FactForecast[sale_obs])), [Nhu cầu thực tế (eval đủ hàng)])
+		formatString: 0.0%
+
+	measure 'WAPE LightGBM thô' = DIVIDE(SUMX(FILTER(FactForecast, FactForecast[so_hours] = 0), ABS(FactForecast[lgbm_raw] - FactForecast[sale_obs])), [Nhu cầu thực tế (eval đủ hàng)])
+		formatString: 0.0%
+
+	measure 'WAPE LightGBM khôi phục' = DIVIDE(SUMX(FILTER(FactForecast, FactForecast[so_hours] = 0), ABS(FactForecast[lgbm_rec] - FactForecast[sale_obs])), [Nhu cầu thực tế (eval đủ hàng)])
+		formatString: 0.0%
+
+	measure 'WPE LightGBM thô' = DIVIDE(SUMX(FILTER(FactForecast, FactForecast[so_hours] = 0), FactForecast[lgbm_raw] - FactForecast[sale_obs]), [Nhu cầu thực tế (eval đủ hàng)])
+		formatString: +0.0%;-0.0%
+
+	measure 'WPE LightGBM khôi phục' = DIVIDE(SUMX(FILTER(FactForecast, FactForecast[so_hours] = 0), FactForecast[lgbm_rec] - FactForecast[sale_obs]), [Nhu cầu thực tế (eval đủ hàng)])
+		formatString: +0.0%;-0.0%
+
+	measure 'Lượng nhập đề xuất' = SWITCH([Cu đã chọn], 1, SUM(FactForecast[p50]), 2, SUM(FactForecast[p67]), SUM(FactForecast[p80]))
+		formatString: #,0
+
+	measure 'Chi phí đề xuất' = ```
+			VAR cu = [Cu đã chọn]
+			RETURN SUMX(FILTER(FactForecast, FactForecast[so_hours] = 0),
+			    VAR q = SWITCH(cu, 1, FactForecast[p50], 2, FactForecast[p67], FactForecast[p80])
+			    RETURN cu * MAX(FactForecast[sale_obs] - q, 0) + MAX(q - FactForecast[sale_obs], 0))
+			```
+		formatString: #,0
+
+	measure 'Chi phí cách hiện tại' = ```
+			VAR cu = [Cu đã chọn]
+			RETURN SUMX(FILTER(FactForecast, FactForecast[so_hours] = 0),
+			    VAR q = FactForecast[last7_raw]
+			    RETURN cu * MAX(FactForecast[sale_obs] - q, 0) + MAX(q - FactForecast[sale_obs], 0))
+			```
+		formatString: #,0
+
+	measure 'Chi phí so với cách hiện tại' = DIVIDE([Chi phí đề xuất], [Chi phí cách hiện tại])
+		formatString: 0.00
+
+	measure 'Chi phí giảm so với hiện tại' = 1 - [Chi phí so với cách hiện tại]
+		formatString: 0.0%
+
+	measure 'Tỷ lệ đáp ứng (đề xuất)' = ```
+			VAR cu = [Cu đã chọn]
+			RETURN DIVIDE(SUMX(FILTER(FactForecast, FactForecast[so_hours] = 0),
+			    VAR q = SWITCH(cu, 1, FactForecast[p50], 2, FactForecast[p67], FactForecast[p80])
+			    RETURN MIN(q, FactForecast[sale_obs])), [Nhu cầu thực tế (eval đủ hàng)])
+			```
+		formatString: 0.0%
+
+	measure 'Tỷ lệ đáp ứng (hiện tại)' = DIVIDE(SUMX(FILTER(FactForecast, FactForecast[so_hours] = 0), MIN(FactForecast[last7_raw], FactForecast[sale_obs])), [Nhu cầu thực tế (eval đủ hàng)])
+		formatString: 0.0%
+
+	column series_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: series_id
+
+	column date
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		summarizeBy: none
+		sourceColumn: date
+
+	column sale_obs
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: sum
+		sourceColumn: sale_obs
+
+	column demand_rec
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: sum
+		sourceColumn: demand_rec
+
+	column so_hours
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: so_hours
+
+	column last7_raw
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: sum
+		sourceColumn: last7_raw
+
+	column lgbm_raw
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: sum
+		sourceColumn: lgbm_raw
+
+	column lgbm_rec
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: sum
+		sourceColumn: lgbm_rec
+
+	column p50
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: sum
+		sourceColumn: p50
+
+	column p67
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: sum
+		sourceColumn: p67
+
+	column p80
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: sum
+		sourceColumn: p80
+
+	partition FactForecast = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(Server, Database),
+					Data = Source{[Schema="bi",Item="FactForecast"]}[Data]
+				in
+					Data
+

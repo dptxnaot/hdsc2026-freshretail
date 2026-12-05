@@ -1,0 +1,19 @@
+model Model
+	culture: vi-VN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table DimStore
+ref table DimProduct
+ref table DimDate
+ref table DimSeries
+ref table FactDaily
+ref table FactForecast
+ref table HourProfile
+ref table Metrics
+ref table DQReport
+ref table TyLeChiPhi
+

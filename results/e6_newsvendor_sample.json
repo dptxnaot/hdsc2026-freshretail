@@ -1,0 +1,188 @@
+{
+  "1:1": {
+    "a_trung_binh_7_ngay": {
+      "fill_rate": 0.7869004731805788,
+      "leftover_rate": 0.11240302796488211,
+      "short_units": 633.2889225362976,
+      "leftover_units": 296.1429587791851,
+      "cost": 929.4318813154828,
+      "instock_only": {
+        "fill_rate": 0.8419200115202905,
+        "leftover_rate": 0.15365256825337612,
+        "short_units": 244.64142857142858,
+        "leftover_units": 236.54571428571427,
+        "cost": 481.1871428571428
+      },
+      "cost_vs_a": 1.0
+    },
+    "b_newsvendor_tho": {
+      "fill_rate": 0.7593726136565422,
+      "leftover_rate": 0.06952954842980072,
+      "short_units": 715.0961830117293,
+      "leftover_units": 168.6324537097582,
+      "cost": 883.7286367214875,
+      "instock_only": {
+        "fill_rate": 0.8021569743101798,
+        "leftover_rate": 0.10107240404756782,
+        "short_units": 306.17790969705163,
+        "leftover_units": 139.5790875945412,
+        "cost": 445.7569972915928
+      },
+      "cost_vs_a": 0.9508266872346701
+    },
+    "c_newsvendor_khoi_phuc": {
+      "fill_rate": 0.8225578613835054,
+      "leftover_rate": 0.09126156207028313,
+      "short_units": 527.3223383184674,
+      "leftover_units": 245.4905976605262,
+      "cost": 772.8129359789936,
+      "instock_only": {
+        "fill_rate": 0.8504762134108917,
+        "leftover_rate": 0.12430284536673945,
+        "short_units": 231.40002164957224,
+        "leftover_units": 186.82819221013568,
+        "cost": 418.2282138597079
+      },
+      "cost_vs_a": 0.8314895922067826
+    },
+    "d_newsvendor_muc1": {
+      "fill_rate": 0.75468346980652,
+      "leftover_rate": 0.07335535929124995,
+      "short_units": 729.0313751762558,
+      "leftover_units": 177.54272194565172,
+      "cost": 906.5740971219075,
+      "instock_only": {
+        "fill_rate": 0.8042344605699333,
+        "leftover_rate": 0.10811162415484783,
+        "short_units": 302.9628335111825,
+        "leftover_units": 150.8681881772527,
+        "cost": 453.8310216884352
+      },
+      "cost_vs_a": 0.9754067138721094
+    }
+  },
+  "1:2": {
+    "a_trung_binh_7_ngay": {
+      "fill_rate": 0.7869004731805788,
+      "leftover_rate": 0.11240302796488211,
+      "short_units": 633.2889225362976,
+      "leftover_units": 296.1429587791851,
+      "cost": 1562.7208038517804,
+      "instock_only": {
+        "fill_rate": 0.8419200115202905,
+        "leftover_rate": 0.15365256825337612,
+        "short_units": 244.64142857142858,
+        "leftover_units": 236.54571428571427,
+        "cost": 725.8285714285714
+      },
+      "cost_vs_a": 1.0
+    },
+    "b_newsvendor_tho": {
+      "fill_rate": 0.8292544852699695,
+      "leftover_rate": 0.10541729467045846,
+      "short_units": 507.42131934866296,
+      "leftover_units": 290.40133205412576,
+      "cost": 1305.2439707514518,
+      "instock_only": {
+        "fill_rate": 0.8634065818471157,
+        "leftover_rate": 0.14370187233210222,
+        "short_units": 211.3892420650405,
+        "leftover_units": 224.23628816174852,
+        "cost": 647.0147722918296
+      },
+      "cost_vs_a": 0.8352381100541427
+    },
+    "c_newsvendor_khoi_phuc": {
+      "fill_rate": 0.8789618401315663,
+      "leftover_rate": 0.1305540901080938,
+      "short_units": 359.70106078091385,
+      "leftover_units": 392.2268682454674,
+      "cost": 1111.628989807295,
+      "instock_only": {
+        "fill_rate": 0.9032112260066923,
+        "leftover_rate": 0.16992600855141385,
+        "short_units": 149.78837085656298,
+        "leftover_units": 286.1445543094506,
+        "cost": 585.7212960225766
+      },
+      "cost_vs_a": 0.7113420305580893
+    },
+    "d_newsvendor_muc1": {
+      "fill_rate": 0.829949806904861,
+      "leftover_rate": 0.11325501609324647,
+      "short_units": 505.35496333394633,
+      "leftover_units": 315.01406137201536,
+      "cost": 1325.723988039908,
+      "instock_only": {
+        "fill_rate": 0.8715482009755037,
+        "leftover_rate": 0.15704314012498483,
+        "short_units": 198.78943513432992,
+        "leftover_units": 251.280125662496,
+        "cost": 648.8589959311558
+      },
+      "cost_vs_a": 0.8483434691419447
+    }
+  },
+  "1:4": {
+    "a_trung_binh_7_ngay": {
+      "fill_rate": 0.7869004731805788,
+      "leftover_rate": 0.11240302796488211,
+      "short_units": 633.2889225362976,
+      "leftover_units": 296.1429587791851,
+      "cost": 2829.2986489243754,
+      "instock_only": {
+        "fill_rate": 0.8419200115202905,
+        "leftover_rate": 0.15365256825337612,
+        "short_units": 244.64142857142858,
+        "leftover_units": 236.54571428571427,
+        "cost": 1215.1114285714286
+      },
+      "cost_vs_a": 1.0
+    },
+    "b_newsvendor_tho": {
+      "fill_rate": 0.8877203570840737,
+      "leftover_rate": 0.15198440132509708,
+      "short_units": 333.67251042861943,
+      "leftover_units": 472.8144724501535,
+      "cost": 1807.5045141646312,
+      "instock_only": {
+        "fill_rate": 0.916261475495661,
+        "leftover_rate": 0.19719266060021867,
+        "short_units": 129.59206575242513,
+        "leftover_units": 348.29877572163537,
+        "cost": 866.6670387313359
+      },
+      "cost_vs_a": 0.6388524996651721
+    },
+    "c_newsvendor_khoi_phuc": {
+      "fill_rate": 0.9248915603210294,
+      "leftover_rate": 0.1846048597855383,
+      "short_units": 223.20717247760177,
+      "leftover_units": 622.2791268185114,
+      "cost": 1515.1078167289184,
+      "instock_only": {
+        "fill_rate": 0.9400092178481466,
+        "leftover_rate": 0.23149407055947044,
+        "short_units": 92.84053464256516,
+        "leftover_units": 438.20554603171814,
+        "cost": 809.5676846019787
+      },
+      "cost_vs_a": 0.5355064999253163
+    },
+    "d_newsvendor_muc1": {
+      "fill_rate": 0.8844332715075246,
+      "leftover_rate": 0.16145054298645722,
+      "short_units": 343.4410674692052,
+      "leftover_units": 506.05218679094367,
+      "cost": 1879.8164566677647,
+      "instock_only": {
+        "fill_rate": 0.9184481361781537,
+        "leftover_rate": 0.21240884270977198,
+        "short_units": 126.2080334134128,
+        "leftover_units": 383.3359118981511,
+        "cost": 888.1680455518024
+      },
+      "cost_vs_a": 0.6644107568433687
+    }
+  }
+}

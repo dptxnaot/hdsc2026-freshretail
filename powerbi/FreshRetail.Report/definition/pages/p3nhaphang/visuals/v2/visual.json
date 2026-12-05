@@ -1,0 +1,174 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v2",
+  "position": {
+    "x": 240,
+    "y": 444,
+    "z": 9000,
+    "width": 540,
+    "height": 262,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "DimDate.date",
+              "nativeQueryRef": "date",
+              "displayName": "Ngày"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSeries"
+                    }
+                  },
+                  "Property": "product_id"
+                }
+              },
+              "queryRef": "DimSeries.product_id",
+              "nativeQueryRef": "product_id",
+              "displayName": "Sản phẩm"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactForecast"
+                    }
+                  },
+                  "Property": "Lượng nhập đề xuất"
+                }
+              },
+              "queryRef": "FactForecast.Lượng nhập đề xuất",
+              "nativeQueryRef": "Lượng nhập đề xuất",
+              "displayName": "Đề xuất"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactForecast"
+                    }
+                  },
+                  "Property": "Nhập theo TB 7 ngày"
+                }
+              },
+              "queryRef": "FactForecast.Nhập theo TB 7 ngày",
+              "nativeQueryRef": "Nhập theo TB 7 ngày",
+              "displayName": "TB 7 ngày"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactForecast"
+                    }
+                  },
+                  "Property": "Doanh số thực tế"
+                }
+              },
+              "queryRef": "FactForecast.Doanh số thực tế",
+              "nativeQueryRef": "Doanh số thực tế",
+              "displayName": "Bán thực tế"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactForecast"
+                    }
+                  },
+                  "Property": "Tình trạng"
+                }
+              },
+              "queryRef": "FactForecast.Tình trạng",
+              "nativeQueryRef": "Tình trạng",
+              "displayName": "Tình trạng"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Chọn 1 cửa hàng để xem từng sản phẩm'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5f6368'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lượng nên nhập theo sản phẩm và ngày'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

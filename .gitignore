@@ -1,0 +1,33 @@
+# ---------------------------------------------------------------- dữ liệu và kho (tạo lại được)
+# Dữ liệu gốc nặng: tải lại từ Hugging Face (xem data/README.md). Giữ tệp mẫu 3 cửa hàng để chạy thử nhanh.
+data/*.parquet
+data/*.csv
+!data/README.md
+!data/FreshRetail_mau_3_cua_hang.csv
+
+# Kho DuckDB và file CSV lớp Gold (tạo lại bằng run_all.py)
+warehouse/
+
+# Kết quả trung gian nặng (tạo lại bằng pipeline/p3, p4). results/app/ được GIỮ để web app chạy trên Streamlit Cloud.
+results/*.parquet
+
+# Bộ nhớ đệm dữ liệu của Power BI (tự tạo lại khi Refresh)
+powerbi/**/.pbi/cache.abf
+powerbi/**/.pbi/localSettings.json
+
+# ---------------------------------------------------------------- tài liệu nội bộ (giữ trên máy, không công khai)
+*.docx
+*.pdf
+*.pptx
+~$*
+luu-tru/
+tai-lieu/
+
+# ---------------------------------------------------------------- môi trường và công cụ
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+.vscode/
+.claude/

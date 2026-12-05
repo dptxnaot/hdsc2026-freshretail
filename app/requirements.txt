@@ -1,0 +1,9 @@
+# Thư viện tối thiểu để chạy web app (Streamlit Community Cloud đọc file này vì nằm cùng thư mục với app.py).
+# Toàn bộ pipeline huấn luyện dùng requirements.txt ở thư mục gốc.
+streamlit>=1.50
+pandas>=2.2
+numpy>=2.0
+duckdb>=1.1
+pyarrow>=15
+altair>=5
+scipy>=1.11

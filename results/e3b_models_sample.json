@@ -1,0 +1,43 @@
+{
+  "source": "sample",
+  "n_train": 18042,
+  "n_test_instock": 1119,
+  "models": {
+    "Trung bình 7 ngày (mốc)": {
+      "WAPE": 0.32024501988094684,
+      "WPE": 0.08887342189048725,
+      "n": 1119,
+      "seconds": 0.0
+    },
+    "Ridge (hồi quy tuyến tính)": {
+      "WAPE": 0.2834661438674722,
+      "WPE": 0.04681824243275154,
+      "n": 1119,
+      "seconds": 0.2
+    },
+    "Random Forest": {
+      "WAPE": 0.28467464519483837,
+      "WPE": 0.03322486714679357,
+      "n": 1119,
+      "seconds": 4.9
+    },
+    "MLP (mạng nơ-ron 2 lớp)": {
+      "WAPE": 0.2900413873626742,
+      "WPE": 0.05675383231414023,
+      "n": 1119,
+      "seconds": 5.8
+    },
+    "HistGradientBoosting (sklearn, Poisson)": {
+      "WAPE": 0.26623814093122394,
+      "WPE": -0.012764719397004994,
+      "n": 1119,
+      "seconds": 8.0
+    },
+    "LightGBM (Tweedie)": {
+      "WAPE": 0.26044987189538804,
+      "WPE": -0.0343045264096305,
+      "n": 1119,
+      "seconds": 2.9
+    }
+  }
+}

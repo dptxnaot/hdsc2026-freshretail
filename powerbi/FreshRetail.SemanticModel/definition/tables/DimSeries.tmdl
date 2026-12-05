@@ -1,0 +1,70 @@
+table DimSeries
+
+	column series_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: series_id
+
+	column store_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column product_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column mean_sale_train
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: mean_sale_train
+
+	column stockout_day_rate_train
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: stockout_day_rate_train
+
+	column velocity_group
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: velocity_group
+
+	column sb_class
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sb_class
+
+	column it_du_lieu
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: it_du_lieu
+
+	column toc_do_ban
+		dataType: string
+		sortByColumn: velocity_group
+		summarizeBy: none
+		sourceColumn: toc_do_ban
+
+	column mau_nhu_cau
+		dataType: string
+		sortByColumn: mau_thu_tu
+		summarizeBy: none
+		sourceColumn: mau_nhu_cau
+
+	column mau_thu_tu
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: mau_thu_tu
+
+	partition DimSeries = m
+		mode: import
+		source =
+				let
+					Source = Sql.Database(Server, Database),
+					Data = Source{[Schema="bi",Item="DimSeries"]}[Data]
+				in
+					Data
+
